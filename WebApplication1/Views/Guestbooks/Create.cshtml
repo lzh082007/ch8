@@ -1,0 +1,31 @@
+﻿@model WebApplication1.Models.Guestbook
+
+<h3>新增留言</h3>
+@using (Html.BeginForm("Create","Guestbooks")) 
+{
+    <table>
+        <tr>
+            <td>
+                @Html.LabelFor(m => m.Name)
+            </td>
+            <td>
+                @Html.TextBoxFor(m => m.Name)
+                @Html.ValidationMessageFor(m => m.Name)
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @Html.LabelFor(m => m.Content)
+            </td>
+            <td>
+                @Html.TextBoxFor(m => m.Content)
+                @Html.ValidationMessageFor(m => m.Content)
+            </td>
+        </tr>
+    </table>
+    <input type="submit" value="新增留言" />
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

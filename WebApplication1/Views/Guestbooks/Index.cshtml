@@ -1,0 +1,73 @@
+﻿@model WebApplication1.ViewModel.GuestbooksViewModel
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>留言板</h2>
+
+<div id="create">
+    @Html.Action("Create")
+</div>
+
+@if (Model.DataList.Any()){
+    <table>
+        @foreach (var i in Model.DataList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayNameFor(m => m.DataList[0].Name)
+                </td>
+                <td>
+                    @i.Name
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.DisplayNameFor(m => m.DataList[0].Content)
+                </td>
+                <td>
+                    @i.Content
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.DisplayNameFor(m => m.DataList[0].CresteTime)
+                </td>
+                <td>
+                    @i.CresteTime
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.DisplayNameFor(m => m.DataList[0].Reply)
+                </td>
+                <td>
+                    @i.Reply
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @Html.DisplayNameFor(m => m.DataList[0].ReplyTime)
+                </td>
+                <td>
+                    @i.ReplyTime
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    @Html.ActionLink("修改留言", "Edit", new { Id = i.Id })
+                    @Html.ActionLink("回覆留言", "Reply", new { Id = i.Id })
+                    @Html.ActionLink("修改留言", "Index", new { Id = i.Id })
+                </td>
+            </tr>
+        }
+    </table>
+}else { 
+    <text>查無資料</text>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

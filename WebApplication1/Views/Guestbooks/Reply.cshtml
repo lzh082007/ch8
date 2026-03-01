@@ -1,0 +1,46 @@
+﻿@model WebApplication1.Models.Guestbook
+
+@{
+    ViewBag.Title = "Reply";
+}
+
+<h2>Reply</h2>
+
+
+@using (Html.BeginForm())
+{
+    <table>
+        <tr>
+            <td>
+                @Html.LabelFor(m => m.Name)
+            </td>
+            <td>
+                @Html.TextBoxFor(m => m.Name)
+                @Html.ValidationMessageFor(m => m.Name)
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @Html.LabelFor(m => m.Content)
+            </td>
+            <td>
+                @Html.TextBoxFor(m => m.Content)
+                @Html.ValidationMessageFor(m => m.Content)
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @Html.LabelFor(m => m.Reply)
+            </td>
+            <td>
+                @Html.TextBoxFor(m => m.Reply)
+                @Html.ValidationMessageFor(m => m.Reply)
+            </td>
+        </tr>
+    </table>
+    <input type="submit" value="回覆留言" />
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
