@@ -1,17 +1,31 @@
-﻿@model WebApplication1.ViewModel.GuestbooksViewModel
+﻿@model WebApplication1.ViewModels.GuestbooksViewModel
 
 @{
     ViewBag.Title = "Index";
 }
 
-<h2>留言板</h2>
-
-<div id="create">
+<div id="CreateData">
     @Html.Action("Create")
 </div>
 
-@if (Model.DataList.Any()){
+@using (Html.BeginForm("Index", "Guestbooks", FormMethod.Get))
+{
     <table>
+        <tr>
+            <td>
+                @Html.LabelFor(m => m.search)
+                @Html.TextBoxFor(m => m.search)
+            </td>
+            <td>
+                <input type="submit" value="搜尋留言" />
+            </td>
+        </tr>
+    </table>
+}
+<h2>留言板</h2>
+@if (Model.DataList.Any())
+{
+    <table class="guestbook-table">
         @foreach (var i in Model.DataList)
         {
             <tr>
@@ -32,10 +46,10 @@
             </tr>
             <tr>
                 <td>
-                    @Html.DisplayNameFor(m => m.DataList[0].CresteTime)
+                    @Html.DisplayNameFor(m => m.DataList[0].CreateTime)
                 </td>
                 <td>
-                    @i.CresteTime
+                    @i.CreateTime
                 </td>
             </tr>
             <tr>
@@ -55,18 +69,44 @@
                 </td>
             </tr>
             <tr>
-                <td colspan="3">
-                    @Html.ActionLink("修改留言", "Edit", new { Id = i.Id })
-                    @Html.ActionLink("回覆留言", "Reply", new { Id = i.Id })
-                    @Html.ActionLink("修改留言", "Index", new { Id = i.Id })
+                <td colspan="2">
+                    @Html.ActionLink("修改留言", "Edit", new { id = i.Id })|
+                    @Html.ActionLink("回覆留言", "Reply", new { id = i.Id })|
+                    @Html.ActionLink("刪除留言", "Delete", new { id = i.Id })
                 </td>
             </tr>
         }
     </table>
-}else { 
-    <text>查無資料</text>
+    <div class="mt-2">
+        @if (1 < Model.paging.Nowpage)
+        {
+            @Html.ActionLink("<", "Index", new { page = 1, search = Model.search })
+            @Html.ActionLink("<<", "Index", new { page = Model.paging.Nowpage - 1, search = Model.search })
+        }
+        @for (var page = Model.paging.Nowpage - 5; page <= Model.paging.Nowpage + 5; page++)
+        {
+            if (page == Model.paging.Nowpage)
+            {
+                <b>
+                    @page
+                </b>
+            }
+            else if ((page >= 1) && (page <= Model.paging.Maxpage))
+            {
+                @Html.ActionLink(page.ToString(), "Index", new { page = page, search = Model.search })
+            }
+        }
+        @if (Model.paging.Nowpage < Model.paging.Maxpage)
+        {
+            @Html.ActionLink(">>", "Index", new { page = Model.paging.Nowpage + 1, search = Model.search })
+            @Html.ActionLink(">", "Index", new { page = Model.paging.Maxpage, search = Model.search })
+        }
+    </div>
 }
-
+@if (!Model.DataList.Any())
+{
+    <text>資料庫無資料</text>
+}
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")

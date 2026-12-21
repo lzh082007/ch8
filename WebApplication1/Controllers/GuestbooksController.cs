@@ -3,31 +3,32 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using WebApplication1.Service;
-using WebApplication1.ViewModel;
 using WebApplication1.Models;
-
+using WebApplication1.Services;
+using WebApplication1.ViewModels;
 
 namespace WebApplication1.Controllers
 {
     public class GuestbooksController : Controller
     {
-        private readonly GuestbooksDBService GuestbooksService = new GuestbooksDBService();
         // GET: Guestbooks
-        public ActionResult Index()
+        GuestbooksDBService GuestbooksService = new GuestbooksDBService();
+        public ActionResult Index(string search,int page = 1)
         {
-            GuestbooksViewModel DataList = new GuestbooksViewModel();
-            DataList.DataList = GuestbooksService.GetDataList();
-            return View(DataList);
+            GuestbooksViewModel data = new GuestbooksViewModel();
+            data.search = search;
+            data.paging = new Forpaging(page);
+            data.DataList = GuestbooksService.GetDataList(data.paging, data.search);
+            return View(data);
         }
         public ActionResult Create()
         {
             return PartialView();
         }
         [HttpPost]
-        public ActionResult Create([Bind(Include =("Name,Content"))]Guestbook newdata)
+        public ActionResult Create([Bind(Include =("Name,Content"))]Guestbooks data)
         {
-            GuestbooksService.InsertGuestbooks(newdata);
+            GuestbooksService.InsertGuestbooks(data);
             return RedirectToAction("Index");
         }
         public ActionResult Edit(int id)
@@ -35,11 +36,11 @@ namespace WebApplication1.Controllers
             return View(GuestbooksService.GetDataById(id));
         }
         [HttpPost]
-        public ActionResult Edit(int id,[Bind(Include = ("Name,Content"))] Guestbook updatedata)
+        public ActionResult Edit(int id,[Bind(Include = ("Name,Content"))] Guestbooks data)
         {
-            if (GuestbooksService.checkdata(id))
+            if(GuestbooksService.CheckUpdate(id))
             {
-                GuestbooksService.UpdateGuestbooks(id,updatedata);
+                GuestbooksService.UpdateGuestbooks(id,data);
             }
             return RedirectToAction("Index");
         }
@@ -48,9 +49,17 @@ namespace WebApplication1.Controllers
             return View(GuestbooksService.GetDataById(id));
         }
         [HttpPost]
-        public ActionResult Reply(int id, [Bind(Include = ("Reply"))] Guestbook replydata)
+        public ActionResult Reply(int id, [Bind(Include = ("Reply"))] Guestbooks data)
         {
-            GuestbooksService.ReplyGuestbooks(id, replydata);
+            if (GuestbooksService.CheckUpdate(id))
+            {
+                GuestbooksService.ReplyGuestbooks(id, data);
+            }
+            return RedirectToAction("Index");
+        }
+        public ActionResult Delete (int id)
+        {
+            GuestbooksService.DeleteGuestbooks(id);
             return RedirectToAction("Index");
         }
     }

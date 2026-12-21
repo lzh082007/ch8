@@ -1,7 +1,13 @@
-﻿@model WebApplication1.Models.Guestbook
+﻿@model WebApplication1.Models.Guestbooks
+
+@{
+    ViewBag.Title = "Edit";
+}
 
 <h3>修改留言</h3>
-@using (Html.BeginForm("Edit","Guestbooks",FormMethod.Post))
+
+
+@using (Html.BeginForm())
 {
     <table>
         <tr>
@@ -32,7 +38,6 @@
         <text>此留言已回覆，請</text>
         @Html.ActionLink("返回列表","Index")
     }
-    
 }
 
 @section Scripts {

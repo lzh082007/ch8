@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("WebApplication1")]
-[assembly: AssemblyCopyright("Copyright (C)  2026")]
+[assembly: AssemblyCopyright("Copyright (C)  2025")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // 下列 GUID 為專案公開 (Expose) 至 COM 時所要使用的 typelib ID
-[assembly: Guid("505b68aa-0cf8-4316-99da-b6b6d2b4e47e")]
+[assembly: Guid("c45a0192-8bb4-4c26-9d88-db6b494441c1")]
 
 // 組件的版本資訊是由下列四項值構成:
 //

@@ -1,4 +1,4 @@
-﻿@model WebApplication1.Models.Guestbook
+﻿@model WebApplication1.Models.Guestbooks
 
 <h3>新增留言</h3>
 @using (Html.BeginForm("Create","Guestbooks")) 
@@ -23,8 +23,9 @@
             </td>
         </tr>
     </table>
-    <input type="submit" value="新增留言" />
+    <input type="submit" value="新增留言"/>
 }
+
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")

@@ -18,3 +18,10 @@ select,
 textarea {
     max-width: 280px;
 }
+
+/* Keep guestbook label column compact and aligned across pages */
+.guestbook-table td:first-child:not([colspan]) {
+    white-space: nowrap;
+    padding-right: 12px;
+    vertical-align: top;
+}

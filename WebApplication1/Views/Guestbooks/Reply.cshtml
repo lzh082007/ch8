@@ -1,10 +1,10 @@
-﻿@model WebApplication1.Models.Guestbook
+﻿@model WebApplication1.Models.Guestbooks
 
 @{
     ViewBag.Title = "Reply";
 }
 
-<h2>Reply</h2>
+<h2>回覆留言</h2>
 
 
 @using (Html.BeginForm())
@@ -38,7 +38,15 @@
             </td>
         </tr>
     </table>
-    <input type="submit" value="回覆留言" />
+    if (Model.Reply == null)
+    {
+        <input type="submit" value="回覆留言" />
+    }
+    else
+    {
+        <text>此留言已回覆，請</text>
+        @Html.ActionLink("返回列表", "Index")
+    }
 }
 
 @section Scripts {
